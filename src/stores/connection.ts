@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 import { createSubsonicApi } from '@/api/subsonic'
 
 export const useConnectionStore = defineStore('connection', () => {
-  const server = ref(localStorage.getItem('simone:server') ?? '')
+  const server = ref(localStorage.getItem('simone:server') ?? import.meta.env.VITE_NINA_SERVER ?? '')
   const user = ref(localStorage.getItem('simone:user') ?? import.meta.env.VITE_NINA_USER ?? '')
   const password = ref(localStorage.getItem('simone:password') ?? import.meta.env.VITE_NINA_PASS ?? '')
   const connected = ref(false)

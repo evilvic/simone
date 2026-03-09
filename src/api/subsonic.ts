@@ -42,6 +42,7 @@ function buildUrl(config: SubsonicConfig, endpoint: string, extra: Record<string
 
 async function apiCall<T>(config: SubsonicConfig, endpoint: string, params: Record<string, string | number | boolean> = {}): Promise<T> {
   const url = buildUrl(config, endpoint, params)
+  console.log('[subsonic]', endpoint, url)
   const res = await fetch(url)
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
   const data = await res.json()
