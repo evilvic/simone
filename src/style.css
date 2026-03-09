@@ -1,0 +1,433 @@
+:root {
+  --device-width: 380px;
+  --screen-bg: #c5d0a1;
+  --screen-text: #2d3319;
+  --screen-highlight: #2d3319;
+  --screen-highlight-text: #c5d0a1;
+  --body-bg: #f5f5f0;
+  --body-color: #e8e8e0;
+  --wheel-color: #e0e0d8;
+  --wheel-center: #f5f5f0;
+  --wheel-text: #333;
+  --font-mono: 'Geneva', 'Helvetica Neue', 'Lucida Grande', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: #1a1a1a;
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+#app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Device body */
+.device {
+  width: var(--device-width);
+  background: var(--body-color);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  user-select: none;
+}
+
+/* Screen */
+.screen {
+  background: var(--screen-bg);
+  border-radius: 8px;
+  border: 3px solid #999;
+  overflow: hidden;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  image-rendering: pixelated;
+}
+
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--screen-text);
+  border-bottom: 1.5px solid var(--screen-text);
+  flex-shrink: 0;
+}
+
+.screen-header .title {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.screen-header .status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+}
+
+.battery {
+  display: inline-block;
+  width: 18px;
+  height: 9px;
+  border: 1.5px solid var(--screen-text);
+  border-radius: 1px;
+  position: relative;
+}
+
+.battery::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 1px;
+  width: 2px;
+  height: 5px;
+  background: var(--screen-text);
+  border-radius: 0 1px 1px 0;
+}
+
+.battery-fill {
+  display: block;
+  height: 100%;
+  width: 80%;
+  background: var(--screen-text);
+}
+
+.screen-content {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.screen-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Menu list */
+.menu-list {
+  list-style: none;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--screen-text);
+  cursor: pointer;
+  transition: none;
+}
+
+.menu-item.selected {
+  background: var(--screen-highlight);
+  color: var(--screen-highlight-text);
+}
+
+.menu-item .arrow {
+  font-size: 11px;
+}
+
+.menu-item .meta {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* Now playing bar (bottom of screen) */
+.now-playing-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 10px;
+  color: var(--screen-text);
+  border-top: 1.5px solid var(--screen-text);
+  flex-shrink: 0;
+}
+
+.now-playing-bar .song-info {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.play-indicator {
+  font-size: 9px;
+}
+
+/* Now playing screen */
+.now-playing {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px 10px;
+  color: var(--screen-text);
+}
+
+.now-playing .song-title {
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.now-playing .song-artist {
+  font-size: 11px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.now-playing .song-album {
+  font-size: 10px;
+  margin-top: 2px;
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.now-playing .cover-art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.now-playing .cover-art img {
+  max-height: 140px;
+  max-width: 140px;
+  border: 2px solid var(--screen-text);
+  image-rendering: auto;
+}
+
+.now-playing .cover-art .no-art {
+  width: 140px;
+  height: 140px;
+  border: 2px solid var(--screen-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+.progress-bar {
+  height: 6px;
+  background: rgba(45, 51, 25, 0.3);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--screen-text);
+  transition: width 0.3s linear;
+}
+
+.time-display {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+/* Click wheel */
+.wheel-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.click-wheel {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: var(--wheel-color);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.1),
+    0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.wheel-button {
+  position: absolute;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--wheel-text);
+  cursor: pointer;
+  padding: 8px;
+  border: none;
+  background: none;
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.wheel-button:active {
+  opacity: 0.5;
+}
+
+.wheel-button.top { top: 16px; left: 50%; transform: translateX(-50%); }
+.wheel-button.bottom { bottom: 16px; left: 50%; transform: translateX(-50%); }
+.wheel-button.left { left: 16px; top: 50%; transform: translateY(-50%); }
+.wheel-button.right { right: 16px; top: 50%; transform: translateY(-50%); }
+
+.center-button {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--wheel-center);
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: none;
+}
+
+.center-button:active {
+  background: #e0e0d8;
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 12px;
+  color: var(--screen-text);
+}
+
+/* Settings form */
+.settings-form {
+  padding: 8px 10px;
+  color: var(--screen-text);
+}
+
+.settings-form label {
+  display: block;
+  font-size: 10px;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.settings-form input {
+  width: 100%;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  background: rgba(255, 255, 255, 0.3);
+  border: 1.5px solid var(--screen-text);
+  color: var(--screen-text);
+  outline: none;
+  margin-top: 2px;
+}
+
+.settings-form input:focus {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.settings-form .form-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.settings-form button {
+  flex: 1;
+  padding: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--screen-text);
+  color: var(--screen-highlight-text);
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.settings-form button.secondary {
+  background: transparent;
+  color: var(--screen-text);
+  border: 1.5px solid var(--screen-text);
+}
+
+.settings-form .status-msg {
+  margin-top: 6px;
+  font-size: 10px;
+  text-align: center;
+}
+
+.settings-form .status-msg.error {
+  color: #662222;
+}
+
+.settings-form .status-msg.success {
+  color: #226622;
+}
+
+/* Search input */
+.search-input {
+  padding: 6px 10px;
+  border-bottom: 1.5px solid var(--screen-text);
+}
+
+.search-input input {
+  width: 100%;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  background: rgba(255, 255, 255, 0.3);
+  border: 1.5px solid var(--screen-text);
+  color: var(--screen-text);
+  outline: none;
+}
+
+.search-section-title {
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--screen-text);
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 12px;
+  color: var(--screen-text);
+  opacity: 0.6;
+  text-align: center;
+  padding: 20px;
+}
